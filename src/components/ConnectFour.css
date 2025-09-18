@@ -1,0 +1,106 @@
+:root {
+  --board-bg: #1976d2;
+  --cell-bg: #e0e0e0;
+  --p1: #e53935; /* red */
+  --p2: #ffffff; /* white */
+  --cell: 56px;
+  --gap: 8px;
+  --pad: 8px;
+}
+
+.cf-container {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.cf-status {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cf-status .badge {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #00000022;
+}
+
+.cf-controls {
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  gap: var(--gap);
+}
+
+.cf-drop {
+  padding: 4px 0;
+  border-radius: 6px;
+  border: 1px solid #0000001f;
+  background: #ffffff;
+}
+
+.cf-drop:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cf-board {
+  background: var(--board-bg);
+  padding: var(--pad);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  grid-template-rows: repeat(6, var(--cell));
+  gap: var(--gap);
+  box-shadow: 0 8px 24px #00000022;
+  position: relative;
+  overflow: hidden;
+}
+
+.cf-cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--cell-bg);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 0 #00000010;
+}
+
+.cf-cell.p1 { background: var(--p1); }
+.cf-cell.p2 { background: var(--p2); border: 2px solid #d0d0d0; }
+
+.cf-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cf-reset {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.5em 1em;
+  background: #f1f1f1;
+}
+
+/* Animated falling disc overlay */
+.cf-anim-disc {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 0 #00000010;
+  left: var(--left);
+  top: var(--start);
+  animation: cf-fall-bounce 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.cf-anim-disc.p1 { background: var(--p1); }
+.cf-anim-disc.p2 { background: var(--p2); border: 2px solid #d0d0d0; }
+
+@keyframes cf-fall-bounce {
+  0%   { top: var(--start); }
+  80%  { top: var(--end); }
+  90%  { top: calc(var(--end) - 10px); }
+  100% { top: var(--end); }
+}
